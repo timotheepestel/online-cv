@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+#
+# Single source of truth for the CV (English, master version).
+# PDF: rendercv render cv/cv.en.yaml   |   Web: python scripts/build_web.py
+cv:
+  name: Timothée Pestel
+  headline: Cloud & Infrastructure Tech Lead · Platform, SRE and Team Leadership
+  location: France
+  email: timothee.pestel.pro@gmail.com
+  social_networks:
+    - network: LinkedIn
+      username: timothée-pestel-37b34486
+  sections:
+    summary:
+      - Cloud and infrastructure engineer with 12 years in production operations, DevOps and cloud platforms. Currently technical lead of the 7-engineer Cloud team at Skello, an HR SaaS serving 30,000 companies and 700,000 daily users.
+      - Backup to the team manager since 2023, including long periods, covering planning and prioritization, technical trade-offs, reporting to leadership and production incidents. Looking for a hands-on Cloud, Infrastructure or SRE manager role.
+    experience:
+      - company: Skello
+        position: Expert Cloud Engineer · Tech Lead Cloud/Infra
+        start_date: 2025-07
+        end_date: present
+        summary: Technical lead of the Cloud team (7 engineers) and backup to the team manager, for an HR SaaS used across France, Spain, Benelux and Italy.
+        highlights:
+          - "**Team leadership:** planning, priorities and trade-offs when backing up the manager; coached a junior engineer to full ownership of the Identity Center rollout and the EKS squad; Cloud recruitment panels; Kubernetes and ArgoCD workshops for the Cloud and Data teams."
+          - "**Database migration:** led the migration of the 1 TB production PostgreSQL database to Aurora, with execution delegated to two engineers."
+          - "**Internal app platform:** co-built a platform driven by ISO 27001 requirements and approved by the executive committee; 25+ apps in scope, over 75% migrated from Railway and Vercel by Q3 2026."
+          - "**Identity and access:** AWS IAM Identity Center rollout with 9 developer ambassadors; Architecture, QA and Data teams migrated, legacy IAM access of cross-functional teams removed; dedicated AWS security account."
+          - "**AI platform:** internal AI platform on Kubernetes and MCP server for the Skello AI agent, backed by MongoDB Atlas."
+      - company: Skello
+        position: Senior Cloud Engineer
+        start_date: 2023-10
+        end_date: 2025-06
+        highlights:
+          - "**Cost:** about $14.5k per year saved by upgrading the review-apps EKS cluster (extended support avoided) and decommissioning a legacy GitLab/EKS stack."
+          - "**Resilience:** technical lead of the multi-region Disaster Recovery Plan with two engineers; led production incidents, root-cause analyses and improvement plans."
+          - "**Platform:** migration from EC2 to ECS, EKS with Karpenter, ephemeral review-app environments on EKS with ArgoCD, RDS to Aurora Serverless migration."
+          - "**Security:** company-wide WAF strategy and Zero Trust access model."
+          - "**Team:** onboarded two engineers; 3 to 4 merge request reviews per week; weekly architecture and monthly EKS meetings with development teams."
+      - company: Younited
+        position: Senior DevOps · Lead Architecture
+        start_date: 2022-07
+        end_date: 2023-08
+        highlights:
+          - Led the cloud architecture activity of the DevOps team; built highly available Azure infrastructure (App Services, Functions, Front Door, Azure SQL) with Terraform.
+          - Set up a continuous improvement process for Azure operations; incident investigations and support reporting.
+      - company: Sport Heroes
+        position: Senior DevOps/SRE
+        start_date: 2022-01
+        end_date: 2022-07
+        highlights:
+          - Owned the AWS infrastructure; designed, built and ran Kubernetes (EKS) with Terraform.
+          - Deployed Prometheus and Grafana monitoring and a data stack (Fivetran, Airbyte, Redshift, Metabase).
+      - company: Scaleway
+        position: DevOps Engineer
+        start_date: 2021-09
+        end_date: 2022-01
+        highlights:
+          - Platform deployment team of 3; automated the deployment of Scaleway Availability Zones, defined the company-wide deployment policy and helped product teams improve their CI/CD.
+      - company: Ercom (Thales)
+        position: DevOps Engineer
+        start_date: 2018-09
+        end_date: 2021-08
+        highlights:
+          - DevOps team of 3; designed, deployed and ran 24/7 SaaS infrastructure for Citadel Team and Cryptobox.
+          - Migrated Citadel Team from Docker to Kubernetes (Helm), deployed Cryptobox on AWS and Azure AKS, set up CI/CD.
+      - company: Beijaflore
+        position: Cyber Risk & Security Consultant
+        start_date: 2017-03
+        end_date: 2018-07
+        highlights:
+          - "Engagement at ENGIE: ISO 27001 functional and technical audits, web application pentesting, Windows hardening, SIEM use cases, industrial attack demonstration lab."
+      - company: Aubay
+        position: IT Production Engineer
+        start_date: 2014-12
+        end_date: 2016-11
+        highlights:
+          - "Engagements at Orange: production engineering for mobile and mobile data platforms, including deployments, load testing and incident management."
+    skills:
+      - label: Cloud
+        details: AWS (EKS, ECS, Lambda, Aurora PostgreSQL, DynamoDB, CloudFront, WAF, Route 53, IAM Identity Center, GuardDuty), Azure, GCP
+      - label: Platform
+        details: Kubernetes, Karpenter, ArgoCD, Helm, Docker, Terraform, Atlantis, Ansible
+      - label: Observability
+        details: Datadog, Grafana Cloud, Loki, Prometheus
+      - label: CI/CD
+        details: GitHub Actions, GitLab CI, Azure DevOps
+      - label: Security
+        details: Zero Trust, WAF, SSO and IAM, ISO 27001 audits, pentesting
+      - label: Languages
+        details: French (native), English (professional)
+    education:
+      - institution: ISEP
+        area: Engineering Degree
+        start_date: 2009
+        end_date: 2014
+design:
+  theme: engineeringresumes
+  page:
+    size: a4
+locale:
+  language: english
