@@ -1,0 +1,4 @@
+rendercv[full]==2.8
+pyyaml
+jinja2
+pypdf

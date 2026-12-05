@@ -1,0 +1,117 @@
+# Publishes the GitHub Pages site of this repository.
+#
+#   main     -> site root      (copied as-is: the current hand-written CV)
+#   sandbox  -> /sandbox/      (RenderCV trial, built by sandbox/build.sh)
+#
+# Branches: main is production, sandbox is where changes are tested before
+# a pull request sandbox -> main (merge commit, never delete sandbox).
+#
+# A failed sandbox build never blocks the production deployment:
+# the site is then published without /sandbox/ and the run shows a warning.
+# The root must stay main as-is: the build fails (nothing is deployed)
+# if the root index.html differs from main's.
+
+name: Pages
+
+on:
+  push:
+    branches: [main, sandbox]
+  workflow_dispatch:
+
+# Least privilege: the build job (which runs sandbox code and pip packages)
+# can only read the repository; only the deploy job can publish.
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main (production site)
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: main
+          persist-credentials: false
+
+      - name: Copy production site to the root
+        # RenderCV sources (present on main once sandbox is merged) are not published.
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude '/.git*' \
+            --exclude '/cv/' --exclude '/web/' --exclude '/scripts/' \
+            --exclude '/build.sh' --exclude '/requirements.txt' --exclude '/SANDBOX.md' \
+            main/ _site/
+
+      - name: Check whether the sandbox branch exists
+        id: sandbox
+        run: |
+          if git -C main ls-remote --exit-code --heads origin sandbox > /dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout sandbox
+        if: steps.sandbox.outputs.exists == 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: sandbox
+          path: sandbox
+          persist-credentials: false
+
+      - name: Set up Python
+        if: steps.sandbox.outputs.exists == 'true'
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Build sandbox
+        id: build_sandbox
+        if: steps.sandbox.outputs.exists == 'true'
+        continue-on-error: true
+        working-directory: sandbox
+        run: bash build.sh "$GITHUB_WORKSPACE/_sandbox_out"
+
+      - name: Add sandbox to the site
+        if: steps.build_sandbox.outcome == 'success'
+        run: cp -r _sandbox_out _site/sandbox
+
+      - name: Upload sandbox preview (PDF + HTML, downloadable from the run)
+        if: steps.build_sandbox.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: sandbox-preview
+          path: _sandbox_out
+          retention-days: 14
+
+      - name: Warn if the sandbox build failed
+        if: steps.build_sandbox.outcome == 'failure'
+        run: echo "::warning::Sandbox build failed - production deployed without /sandbox/"
+
+      - name: Guard - the root must be main as-is
+        run: cmp main/index.html _site/index.html
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write      # to deploy to Pages
+      id-token: write   # to verify the deployment originates from an appropriate source
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
